@@ -102,14 +102,14 @@ export function ClientsMonitoring({ statusFilter, searchQuery }: ClientsMonitori
   })
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Monitoreo de Clientes</CardTitle>
-        <CardDescription>
+    <Card className="overflow-hidden">
+      <CardHeader className="pb-3">
+        <CardTitle className="text-base sm:text-lg">Monitoreo de Clientes</CardTitle>
+        <CardDescription className="text-sm">
           Estado de pagos y financiamiento de vehículos ({filteredClients.length} clientes)
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-0 lg:p-6">
         <ClientsTable clients={filteredClients} />
       </CardContent>
     </Card>

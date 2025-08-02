@@ -29,31 +29,43 @@ export function PaymentTrendsChart({ dateRange }: PaymentTrendsChartProps) {
   const data = generatePaymentData(dateRange)
 
   return (
-    <ResponsiveContainer width="100%" height={300}>
-      <LineChart data={data}>
-        <XAxis dataKey="date" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+    <ResponsiveContainer width="100%" height={200}>
+      <LineChart data={data} margin={{ top: 5, right: 5, left: 5, bottom: 5 }}>
+        <XAxis
+          dataKey="date"
+          stroke="#888888"
+          fontSize={10}
+          tickLine={false}
+          axisLine={false}
+          interval="preserveStartEnd"
+        />
         <YAxis
           stroke="#888888"
-          fontSize={12}
+          fontSize={10}
           tickLine={false}
           axisLine={false}
           tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
+          width={40}
         />
         <Tooltip
           content={({ active, payload, label }) => {
             if (active && payload && payload.length) {
               return (
-                <div className="rounded-lg border bg-background p-3 shadow-sm">
-                  <div className="grid gap-2">
+                <div className="rounded-lg border bg-background p-2 shadow-sm text-xs">
+                  <div className="grid gap-1">
                     <div className="font-medium">{label}</div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="flex flex-col">
-                        <span className="text-[0.70rem] uppercase text-green-600">Recibidos</span>
-                        <span className="font-bold text-green-600">${payload[0].value?.toLocaleString()}</span>
+                    <div className="grid grid-cols-1 gap-1">
+                      <div className="flex justify-between">
+                        <span className="text-green-600">Recibidos:</span>
+                        <span className="font-bold text-green-600">
+                          ${((payload[0].value as number) / 1000).toFixed(0)}k
+                        </span>
                       </div>
-                      <div className="flex flex-col">
-                        <span className="text-[0.70rem] uppercase text-red-600">Pendientes</span>
-                        <span className="font-bold text-red-600">${payload[1].value?.toLocaleString()}</span>
+                      <div className="flex justify-between">
+                        <span className="text-red-600">Pendientes:</span>
+                        <span className="font-bold text-red-600">
+                          ${((payload[1].value as number) / 1000).toFixed(0)}k
+                        </span>
                       </div>
                     </div>
                   </div>

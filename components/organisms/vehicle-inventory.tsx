@@ -50,32 +50,30 @@ export function VehicleInventory() {
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Car className="h-5 w-5" />
-            Inventario de Vehículos
+      <Card className="h-fit overflow-hidden">
+        <CardHeader className="pb-3">
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <Car className="h-4 w-4 sm:h-5 sm:w-5 shrink-0" />
+            <span className="truncate">Inventario de Vehículos</span>
           </CardTitle>
-          <CardDescription>{totalVehicles} vehículos financiados</CardDescription>
+          <CardDescription className="text-sm">{totalVehicles} vehículos financiados</CardDescription>
         </CardHeader>
-        <CardContent>
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-4 text-sm">
-              <div>
-                <p className="text-muted-foreground">Total Vehículos</p>
-                <p className="text-2xl font-bold">{totalVehicles}</p>
-              </div>
-              <div>
-                <p className="text-muted-foreground">Precio Promedio</p>
-                <p className="text-2xl font-bold">${avgTotalPrice.toLocaleString()}</p>
-              </div>
+        <CardContent className="space-y-4">
+          <div className="grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <p className="text-muted-foreground text-xs">Total Vehículos</p>
+              <p className="text-xl sm:text-2xl font-bold">{totalVehicles}</p>
             </div>
+            <div>
+              <p className="text-muted-foreground text-xs">Precio Promedio</p>
+              <p className="text-xl sm:text-2xl font-bold">${(avgTotalPrice / 1000).toFixed(0)}K</p>
+            </div>
+          </div>
 
-            <div className="space-y-3">
-              {vehicleStats.map((stat) => (
-                <VehicleStatsCard key={stat.brand} {...stat} total={totalVehicles} />
-              ))}
-            </div>
+          <div className="space-y-3">
+            {vehicleStats.map((stat) => (
+              <VehicleStatsCard key={stat.brand} {...stat} total={totalVehicles} />
+            ))}
           </div>
         </CardContent>
       </Card>
