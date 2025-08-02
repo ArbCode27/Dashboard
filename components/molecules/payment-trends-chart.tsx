@@ -1,0 +1,71 @@
+"use client"
+
+import { Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
+
+// Datos simulados de tendencias de pago
+const generatePaymentData = (dateRange: string) => {
+  const days = dateRange === "7d" ? 7 : dateRange === "30d" ? 30 : 90
+  const data = []
+
+  for (let i = days - 1; i >= 0; i--) {
+    const date = new Date()
+    date.setDate(date.getDate() - i)
+
+    data.push({
+      date: date.toLocaleDateString("es-ES", { month: "short", day: "numeric" }),
+      pagosRecibidos: Math.floor(Math.random() * 50000) + 20000,
+      pagosPendientes: Math.floor(Math.random() * 30000) + 10000,
+    })
+  }
+
+  return data
+}
+
+interface PaymentTrendsChartProps {
+  dateRange: string
+}
+
+export function PaymentTrendsChart({ dateRange }: PaymentTrendsChartProps) {
+  const data = generatePaymentData(dateRange)
+
+  return (
+    <ResponsiveContainer width="100%" height={300}>
+      <LineChart data={data}>
+        <XAxis dataKey="date" stroke="#888888" fontSize={12} tickLine={false} axisLine={false} />
+        <YAxis
+          stroke="#888888"
+          fontSize={12}
+          tickLine={false}
+          axisLine={false}
+          tickFormatter={(value) => `$${(value / 1000).toFixed(0)}k`}
+        />
+        <Tooltip
+          content={({ active, payload, label }) => {
+            if (active && payload && payload.length) {
+              return (
+                <div className="rounded-lg border bg-background p-3 shadow-sm">
+                  <div className="grid gap-2">
+                    <div className="font-medium">{label}</div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="flex flex-col">
+                        <span className="text-[0.70rem] uppercase text-green-600">Recibidos</span>
+                        <span className="font-bold text-green-600">${payload[0].value?.toLocaleString()}</span>
+                      </div>
+                      <div className="flex flex-col">
+                        <span className="text-[0.70rem] uppercase text-red-600">Pendientes</span>
+                        <span className="font-bold text-red-600">${payload[1].value?.toLocaleString()}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            }
+            return null
+          }}
+        />
+        <Line type="monotone" dataKey="pagosRecibidos" strokeWidth={2} stroke="#22c55e" dot={false} />
+        <Line type="monotone" dataKey="pagosPendientes" strokeWidth={2} stroke="#ef4444" dot={false} />
+      </LineChart>
+    </ResponsiveContainer>
+  )
+}
